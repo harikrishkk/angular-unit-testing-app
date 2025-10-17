@@ -19,6 +19,7 @@ export function transformWeek(day: number) {
     return;
   } else {
     transformed = 'Sunday';
+    return undefined;
   }
   return transformed;
 }
