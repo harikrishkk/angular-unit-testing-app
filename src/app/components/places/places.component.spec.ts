@@ -3,6 +3,9 @@ import { By } from '@angular/platform-browser';
 import { DebugElement } from '@angular/core';
 
 import { PlacesComponent } from './places.component';
+import { HttpClientInMemoryWebApiModule } from 'angular-in-memory-web-api';
+import { MockDataService } from '../../mocks/mock-data.service';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('PlacesComponent', () => {
   let component: PlacesComponent;
@@ -10,7 +13,14 @@ describe('PlacesComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [PlacesComponent],
+      imports: [
+        PlacesComponent,
+        HttpClientInMemoryWebApiModule.forRoot(MockDataService, {
+          delay: 500,
+          passThruUnknownUrl: true,
+        }),
+      ],
+      providers: [provideHttpClient(withInterceptorsFromDi())],
     }).compileComponents();
   }));
 

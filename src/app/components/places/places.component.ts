@@ -13,6 +13,7 @@ import { AsyncPipe } from '@angular/common';
 export class PlacesComponent implements OnInit {
   // places!: Place[];
   place$!: Observable<Place[]>;
+  isLoading$!: Observable<boolean>;
   constructor(private placesService: PlacesService) {}
 
   ngOnInit() {
@@ -24,5 +25,6 @@ export class PlacesComponent implements OnInit {
     //   this.places = places;
     // });
     this.place$ = this.placesService.getPlaces();
+    this.isLoading$ = this.placesService.isLoading$;
   }
 }

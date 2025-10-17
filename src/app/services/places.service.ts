@@ -1,6 +1,7 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { transformWeek } from '../utils/transform.model';
-import { delay, Observable, of } from 'rxjs';
+import { BehaviorSubject, delay, finalize, map, Observable, of, tap } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 export interface Place {
   id: number;
   name: string;
@@ -9,33 +10,30 @@ export interface Place {
   bookingDay: number | string;
 }
 
-const PLACES: Place[] = [
-  { id: 1, name: 'Cottage in Ottawa', rent: 199, isAvailable: true, bookingDay: 1 },
-  { id: 2, name: 'Townhouse in Gatineau', rent: 249, isAvailable: false, bookingDay: 4 },
-  { id: 3, name: 'Cabin in Tiverton', rent: 299, isAvailable: true, bookingDay: 7 },
-];
-
 @Injectable({
   providedIn: 'root',
 })
 export class PlacesService {
-  private places: Place[] = [...PLACES].map((p) => {
-    return {
-      ...p,
-      bookingDay: transformWeek(+p.bookingDay) || '',
-    };
-  });
-
-  getStaticPlaces() {
-    return this.places;
-  }
+  http = inject(HttpClient);
+  isLoading$ = new BehaviorSubject(false);
+  isLoaded$ = new BehaviorSubject(false);
 
   getPlaces(): Observable<Place[]> {
-    return of([...this.places]);
-  }
-
-  getPlacesWithDelay(): Observable<Place[]> {
-    return of([...this.places]).pipe(delay(4000));
+    this.isLoading$.next(true);
+    return this.http.get<Place[]>('/api/places').pipe(
+      tap(() => {
+        this.isLoaded$.next(true);
+      }),
+      map((places) => {
+        return places.map((p) => ({
+          ...p,
+          bookingDay: transformWeek(+p.bookingDay) || '',
+        }));
+      }),
+      finalize(() => {
+        this.isLoading$.next(false);
+      })
+    );
   }
 
   getBookingDate(day: number): string | undefined {
