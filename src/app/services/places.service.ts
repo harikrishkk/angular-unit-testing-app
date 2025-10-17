@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { transformWeek } from '../utils/transform.model';
+import { delay, Observable, of } from 'rxjs';
 interface Place {
   id: number;
   name: string;
@@ -20,12 +21,19 @@ const PLACES: Place[] = [
 export class PlacesService {
   private places = [...PLACES];
 
-  getPlaces(): Place[] {
-    return [...this.places];
+  getStaticPlaces() {
+    return this.places;
+  }
+
+  getPlaces(): Observable<Place[]> {
+    return of([...this.places]);
+  }
+
+  getPlacesWithDelay(): Observable<Place[]> {
+    return of([...this.places]).pipe(delay(4000));
   }
 
   getBookingDate(day: number): string | undefined {
-    console.log('Day is', transformWeek(day));
     return transformWeek(day);
   }
 }
