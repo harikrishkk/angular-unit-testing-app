@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
 import { transformWeek } from '../utils/transform.model';
 import { delay, Observable, of } from 'rxjs';
-interface Place {
+export interface Place {
   id: number;
   name: string;
   rent: number;
   isAvailable: boolean;
-  bookingDay: number;
+  bookingDay: number | string;
 }
 
 const PLACES: Place[] = [
@@ -19,7 +19,12 @@ const PLACES: Place[] = [
   providedIn: 'root',
 })
 export class PlacesService {
-  private places = [...PLACES];
+  private places: Place[] = [...PLACES].map((p) => {
+    return {
+      ...p,
+      bookingDay: transformWeek(+p.bookingDay) || '',
+    };
+  });
 
   getStaticPlaces() {
     return this.places;

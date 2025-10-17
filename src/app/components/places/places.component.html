@@ -1,0 +1,10 @@
+@for(place of place$ | async; track place.id) {
+<div class="card m-4">
+  <div class="card-header">{{ place.name }}</div>
+  <div class="card-body">
+    <h5 class="card-title">Rent: {{ place.rent }}</h5>
+    <p class="card-text">Booking start date : {{ place.bookingDay }}</p>
+    <a href="#" class="btn btn-primary">Book Now</a>
+  </div>
+</div>
+}
