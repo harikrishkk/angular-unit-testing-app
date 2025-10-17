@@ -21,15 +21,21 @@ describe('App', () => {
   });
 
   it('should find Navbar component in the template', () => {
-    // fixture.detectChanges();
+    fixture.detectChanges();
     const debugEl = fixture.debugElement;
     const header = debugEl.query(By.css('app-navbar'));
     expect(header).toBeTruthy();
   });
 
   it('should find Navbar component in the template', () => {
-    // fixture.detectChanges();
+    fixture.detectChanges();
     const headerDebugEl = fixture.debugElement.query(By.directive(NavbarComponent));
+    expect(headerDebugEl).toBeTruthy();
+  });
+
+  it('should find Hero component in the template', () => {
+    fixture.detectChanges();
+    const headerDebugEl = fixture.debugElement.query(By.directive(HeroComponent));
     expect(headerDebugEl).toBeTruthy();
   });
 });
