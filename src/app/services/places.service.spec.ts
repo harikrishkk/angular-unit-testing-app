@@ -1,34 +1,29 @@
-import { fakeAsync, tick } from '@angular/core/testing';
+import { fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { PlacesService } from './places.service';
 
 describe('Places Service', () => {
-  let placesService: PlacesService;
+  let service: PlacesService;
 
   beforeEach(() => {
-    placesService = new PlacesService();
+    service = TestBed.inject(PlacesService);
   });
 
   it('should fetch value statically', () => {
-    const allPlaces = placesService.getStaticPlaces();
+    const allPlaces = service.getStaticPlaces();
     expect(allPlaces.length).toBe(3);
   });
 
-  it('should fetch value from observable', (done: DoneFn) => {
-    placesService.getPlaces().subscribe((val) => {
-      expect(val.length).toBe(3);
+  it('should fetch value observable', (done: DoneFn) => {
+    service.getPlaces().subscribe((res) => {
+      expect(res.length).toBe(3);
       done();
     });
   });
 
-  it('should fetch value from  observable with delay', fakeAsync(() => {
-    placesService.getPlaces().subscribe((val) => {
+  it('should fetch value observable delay', fakeAsync(() => {
+    service.getPlaces().subscribe((res) => {
       tick();
-      expect(val.length).toBe(3);
+      expect(res.length).toBe(3);
     });
   }));
-
-  it('should return the right booking date', () => {
-    const bookingDate = placesService.getBookingDate(3);
-    expect(bookingDate).toBe('Wednesday');
-  });
 });

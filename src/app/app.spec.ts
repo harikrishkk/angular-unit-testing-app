@@ -1,7 +1,35 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { App } from './app';
+import { By } from '@angular/platform-browser';
+import { NavbarComponent } from './components/navbar/navbar.component';
+import { HeroComponent } from './components/hero/hero.component';
+
 describe('App', () => {
-  it('default spec', () => {
-    const a = 2;
-    const b = 3;
-    expect(a + b).toBe(5);
+  let component: App;
+  let fixture: ComponentFixture<App>;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [App],
+    });
+    fixture = TestBed.createComponent(App);
+    component = fixture.componentInstance;
+  });
+
+  it('component to be defined', () => {
+    expect(component).toBeDefined();
+  });
+
+  it('should find Navbar component in the template', () => {
+    // fixture.detectChanges();
+    const debugEl = fixture.debugElement;
+    const header = debugEl.query(By.css('app-navbar'));
+    expect(header).toBeTruthy();
+  });
+
+  it('should find Navbar component in the template', () => {
+    // fixture.detectChanges();
+    const headerDebugEl = fixture.debugElement.query(By.directive(NavbarComponent));
+    expect(headerDebugEl).toBeTruthy();
   });
 });
